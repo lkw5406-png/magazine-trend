@@ -31,9 +31,6 @@
     {"id": "hypebeast", "name": "Hypebeast", "region": "해외", "kind": "트렌드 매체",
      "feeds": ["https://hypebeast.com/fashion/feed", "https://hypebeast.com/footwear/feed"], "fashion_only": true},
     {"id": "highsnobiety", "name": "Highsnobiety", "region": "해외", "kind": "트렌드 매체",
-     "feeds": ["https://www.highsnobiety.com/feed/"]},
-    {"id": "bof", "name": "The Business of Fashion", "region": "해외", "kind": "트렌드 매체",
-     "feeds": ["https://www.businessoffashion.com/arc/outboundfeeds/rss/"],
-     "exclude": ["/podcasts/", "/beauty/", "/technology/", "/careers/", "/events/"]}
+     "feeds": ["https://www.highsnobiety.com/feed/"]}
   ]
 }

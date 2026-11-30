@@ -50,8 +50,9 @@ Python: 사장님 PC는 `C:/Users/이채은/.local/bin/python3.14.exe` (Windows�
 - **핵심 트렌드 문장(5단계)**: 스니커즈를 주제로 쓰지 않고 keys에도 넣지 않음. 문장에 넣는 건수는 스니커즈를 뺀 뒤의 숫자(리포트 화면에 보이는 숫자)로.
 - 되돌리거나 다른 아이템도 빼려면 `EXCLUDE_ITEMS`만 고친 뒤 리포트를 다시 만들면 됨(판정표는 건드리지 않았음). 러닝화는 빼지 않았음 — 사장님이 말씀하시면 추가.
 
-## 매체 (`tools/sources.json`, 15곳)
-해외 패션지 ELLE·Harper's BAZAAR·W / 해외 남성지 Esquire·Men's Health / 국내 보그·W·GQ·엘르·바자·에스콰이어 코리아 / 트렌드 매체 Hypebeast·하입비스트 코리아·Highsnobiety·BoF.
+## 매체 (`tools/sources.json`, 14곳)
+해외 패션지 ELLE·Harper's BAZAAR·W / 해외 남성지 Esquire·Men's Health / 국내 보그·W·GQ·엘르·바자·에스콰이어 코리아 / 트렌드 매체 Hypebeast·하입비스트 코리아·Highsnobiety.
+- **뺀 곳**: The Business of Fashion(BoF) — 2026-09-26 이후 매일 403 거부(새 기사 0개), 2026-11-30 사장님 결정으로 목록에서 뺌. 9월에 받은 기사 61개는 그대로 남김.
 - **넣지 않는 곳**: Vogue.com(Vogue Runway 포함)·GQ.com·GQ UK·Mr Porter·Guardian — robots.txt가 `Claude-User`를 막음. 요약을 Claude가 하므로 이 규칙을 지킴. `common.allowed()`가 자동 검사 → 새 매체도 막혀 있으면 수집 거부됨. 이름표를 바꿔 우회하지 말 것.
 - 새 매체 추가 전: RSS 주소·robots.txt(`Claude-User` 포함) 확인 → 사장님께 보고.
 
@@ -101,6 +102,7 @@ msedge --headless=new --disable-gpu --virtual-time-budget=20000 --user-data-dir=
 판정·트렌드 문장·리포트는 주 1회 대화에서(유료 API 없음).
 
 ## 변경 기록
+- 2026-11-30: BoF를 매체 목록에서 뺌(사장님 결정). 9월 26일 이후 매일 403으로 거부돼 기사가 하나도 안 들어왔음. 15곳 → 14곳.
 - 2026-10-11: 신상 출시 홍보 기사를 품목과 상관없이 리포트에서 뺌(사장님 결정). 판정표에 promo 표시 추가(377개), build_report.py·label_queue.py 반영, 핵심 트렌드 문장(특히 남성)을 남은 기사 기준으로 다시 쓰고 리포트 14개 다시 만듦.
 - 2026-10-11: 스니커즈를 리포트에서 뺌(사장님 결정). build_report.py에 EXCLUDE_ITEMS 추가, 스니커즈가 들어간 주간·월간 핵심 트렌드 문장을 다시 쓰고 지난 리포트 14개(주간 6·월간 8)를 전부 다시 만듦.
 - 2026-09-26: 9월 1~19일 공백을 주간 리포트 3개(9/5·9/12·9/19 주)로 채움 — backfill.py --unit week (주당 약 100개 표본). 표본이라 9/26 주(전체 수집)보다 기사 수가 적음.
