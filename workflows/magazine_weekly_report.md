@@ -96,6 +96,7 @@ msedge --headless=new --disable-gpu --virtual-time-budget=20000 --user-data-dir=
 - **패션 아닌 기사가 많이 섞임**: `sources.json`의 include/exclude 조정 → `python tools/fetch_articles.py --refilter` (판정 안 한 기사에만 적용). 분류는 단어 단위로 비교함 — 'Lifestyle' 안의 'Style'이 걸리던 문제(2026-09-26) 고침.
 - **엘르·바자 코리아는 피드에 최근 3~8개만** 보여줌(엘르 3개 = 약 4시간치) → 3시간마다 자동 수집으로 대응. 그래도 빠지는 게 많으면 주기를 줄이기 전에 사장님께 확인.
 - **판정 묶음 합치기 거부**: 출력된 이름표 밖 단어를 고치거나 이름표에 추가 후 다시 `--merge`.
+- **"요청을 거부함"이 403/429가 아니라 응답이 비어 있음(길이 0)**: 사이트가 WAF 챌린지(예: 202 응답 + `x-amzn-waf-action: challenge`)로 막은 것. `get_text()`가 에러 없이 빈 문자열을 반환해 "받은 기사 0"으로만 보임. 2026-12-25에 이번 세션 네트워크에서 Hypebeast·하입비스트 코리아가 이렇게 막혔으나, GitHub Actions 자동 수집(다른 IP)은 같은 날 정상 수집함 — 매체를 빼지 말고 그대로 두고, 자동 수집이 받아둔 기사로 대체한 뒤 사장님께 보고.
 
 ## 자동 수집 (GitHub Actions, 무료)
 `.github/workflows/collect.yml` — 매일 KST 07:00 전체 15곳, 3시간마다 피드가 짧은 매체(엘르·바자·에스콰이어·하입비스트 코리아, 하이스노바이어티)만. `data/articles.json`만 커밋. 실패하면 GitHub이 저장소 주인에게 메일.
